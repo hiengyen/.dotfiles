@@ -239,5 +239,20 @@
     ollama-cpu
 
     libxshmfence # X11 shared memory fence
+
+    code-cursor
+    terraform # Infrastructure as Code
+    vscode
+    gnomeExtensions.clipboard-indicator
+    anki-bin
+    awscli2
+    ssm-session-manager-plugin
+    proton-vpn
+    postman
+    go
+    gotools
+    obsidian # Knowledge base and note-taking
+    kiro
+    neovim
   ];
 }
