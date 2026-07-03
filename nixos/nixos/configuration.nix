@@ -148,6 +148,7 @@
   };
   environment.sessionVariables = {
     MUTTER_DEBUG_ENABLE_FRACTIONAL_SCALING = "1";
+    QT_QPA_PLATFORM = "xcb";
   };
 
   #Enable the KDE Desktop Environment
