@@ -62,7 +62,7 @@ local function setup_conform()
       go = { 'goimports', 'gofmt' },
       hcl = { 'terraform_fmt' },
       lua = { 'stylua' },
-      nix = { 'nixfmt' },
+      -- nix = { 'nixfmt' },
       python = { 'ruff_fix', 'ruff_format' },
       rust = { 'rustfmt' },
       sh = { 'shfmt' },
