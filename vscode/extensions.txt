@@ -39,7 +39,6 @@ openai.codex-audio
 pkief.material-icon-theme
 pkief.material-product-icons
 platformio.platformio-ide
-postman.postman-for-vscode
 roerohan.mongo-snippets-for-node-js
 twxs.cmake
 usernamehw.errorlens

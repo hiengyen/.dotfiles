@@ -10,7 +10,7 @@
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
 
-  "terminal.integrated.fontFamily": "monospace",
+  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', 'Symbols Nerd Font Mono', monospace",
   "terminal.integrated.sendKeybindingsToShell": true,
   "terminal.integrated.commandsToSkipShell": [
     "",
