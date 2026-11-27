@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
+EXT_LIST_FILE="$DOTFILES_DIR/vscode/extensions.txt"
+
+usage() {
+  cat <<'EOF'
+Cách dùng: sync-vscode-agy [tùy chọn]
+
+Đồng bộ cấu hình dotfiles (GNU Stow) và extensions giữa VS Code và Antigravity IDE trên NixOS.
+
+Tùy chọn:
+  --stow-only       Chỉ tạo/cập nhật symlink cấu hình qua GNU Stow (bỏ qua đồng bộ extensions)
+  --extensions-only Chỉ đồng bộ danh sách extensions từ VS Code sang Antigravity IDE
+  -h, --help        Hiển thị hướng dẫn này
+EOF
+}
+
+MODE="all"
+for arg in "$@"; do
+  case "$arg" in
+    --stow-only) MODE="stow" ;;
+    --extensions-only) MODE="ext" ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Tùy chọn không hợp lệ: $arg" >&2; usage >&2; exit 1 ;;
+  esac
+done
+
+sync_stow() {
+  echo "==> Đảm bảo thư mục đích tồn tại (tránh Stow gộp thư mục runtime)..."
+  mkdir -p \
+    "$HOME/.config/Code/User" \
+    "$HOME/.config/Antigravity IDE/User" \
+    "$HOME/.gemini/config" \
+    "$HOME/.local/bin"
+
+  echo "==> Đang liên kết dotfiles (vscode & antigravity) qua GNU Stow..."
+  stow -v -d "$DOTFILES_DIR" -t "$HOME" -R vscode antigravity
+
+  # Đảm bảo ~/.gemini/antigravity/mcp_config.json luôn trỏ về ~/.gemini/config/mcp_config.json
+  if [ -d "$HOME/.gemini/antigravity" ]; then
+    ln -sfn "$HOME/.gemini/config/mcp_config.json" "$HOME/.gemini/antigravity/mcp_config.json"
+  fi
+}
+
+sync_extensions() {
+  if ! command -v code >/dev/null 2>&1; then
+    echo "Cảnh báo: Không tìm thấy lệnh 'code' trong PATH." >&2
+    return 0
+  fi
+
+  echo "==> Xuất danh sách extensions từ VS Code ra $EXT_LIST_FILE..."
+  code --list-extensions | LC_ALL=C sort -u > "$EXT_LIST_FILE"
+
+  if ! command -v antigravity-ide >/dev/null 2>&1; then
+    echo "Cảnh báo: Không tìm thấy lệnh 'antigravity-ide' trong PATH, chỉ lưu extensions.txt." >&2
+    return 0
+  fi
+
+  echo "==> Kiểm tra các extensions còn thiếu bên Antigravity IDE..."
+  AGY_INSTALLED="$(antigravity-ide --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]' | LC_ALL=C sort -u)"
+
+  # Loại trừ extension Antigravity của VS Code và các gói độc quyền chỉ chạy trên MS VS Code
+  EXCLUDED_REGEX='^(google\.google-antigravity|ms-python\.vscode-pylance|github\.copilot|github\.copilot-chat)$'
+
+  MISSING_COUNT=0
+  FAILED_LIST=()
+  while IFS= read -r ext; do
+    [ -z "$ext" ] && continue
+    ext_lower="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
+    if printf '%s\n' "$ext_lower" | grep -qE "$EXCLUDED_REGEX"; then
+      continue
+    fi
+    if ! printf '%s\n' "$AGY_INSTALLED" | grep -qxF "$ext_lower"; then
+      MISSING_COUNT=$((MISSING_COUNT + 1))
+      echo "  -> Đang cài vào Antigravity IDE: $ext"
+      if ! antigravity-ide --install-extension "$ext"; then
+        FAILED_LIST+=("$ext")
+      fi
+    fi
+  done < "$EXT_LIST_FILE"
+
+  if [ "$MISSING_COUNT" -eq 0 ]; then
+    echo "==> Tất cả extensions tương thích đều đã có mặt trên Antigravity IDE!"
+  elif [ "${#FAILED_LIST[@]}" -gt 0 ]; then
+    echo "==> Hoàn tất cài đặt (có ${#FAILED_LIST[@]} extension không tương thích/không có trên registry của Antigravity IDE: ${FAILED_LIST[*]})."
+  else
+    echo "==> Đã cài đặt thành công $MISSING_COUNT extension vào Antigravity IDE!"
+  fi
+}
+
+if [ "$MODE" = "all" ] || [ "$MODE" = "stow" ]; then
+  sync_stow
+fi
+
+if [ "$MODE" = "all" ] || [ "$MODE" = "ext" ]; then
+  sync_extensions
+fi
+
+echo "==> Hoàn tất đồng bộ!"

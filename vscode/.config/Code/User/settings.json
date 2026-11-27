@@ -1,0 +1,90 @@
+{
+  "workbench.colorTheme": "Dracula Theme",
+  "workbench.startupEditor": "none",
+  "editor.fontFamily": "'JetBrainsMono Nerd Font', 'monospace'",
+  "editor.fontLigatures": false,
+  "editor.tabSize": 2,
+  "editor.accessibilitySupport": "off",
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "files.autoSave": "off",
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+
+  "terminal.integrated.fontFamily": "monospace",
+  "terminal.integrated.sendKeybindingsToShell": true,
+  "terminal.integrated.commandsToSkipShell": [
+    "",
+    "antigravity.insertTerminalSnippet",
+    "antigravity.insertTerminalOutput"
+  ],
+
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.ignoreMissingGitWarning": true,
+
+  "antigravity.keybindingScheme": "agy",
+  "securecoder.enabled": true,
+
+  "python.languageServer": "Default",
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "cmake.showOptionsMovedNotification": false,
+  "cmake.pinnedCommands": [
+    "workbench.action.tasks.configureTaskRunner",
+    "workbench.action.tasks.runTask"
+  ],
+
+  "redhat.telemetry.enabled": true,
+  "settingsSync.ignoredExtensions": [
+    "platformio.platformio-ide"
+  ],
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "database-client.autoSync": true,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "chat.viewSessions.orientation": "stacked",
+  "chatgpt.followUpQueueMode": "queue",
+
+  "chat.instructionsFilesLocations": {
+    ".github/instructions": true,
+    ".claude/rules": true,
+    "~/.copilot/instructions": true,
+    "~/.claude/rules": true,
+    "/tmp/postman-collections-post-response.instructions.md": true,
+    "/tmp/postman-collections-pre-request.instructions.md": true,
+    "/tmp/postman-folder-post-response.instructions.md": true,
+    "/tmp/postman-folder-pre-request.instructions.md": true,
+    "/tmp/postman-http-request-post-response.instructions.md": true,
+    "/tmp/postman-http-request-pre-request.instructions.md": true
+  },
+
+  "latex-workshop.latex.tools": [
+    {
+      "name": "xelatex",
+      "command": "xelatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "XeLaTeX",
+      "tools": [
+        "xelatex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.recipe.default": "XeLaTeX",
+
+  "powershell.powerShellAdditionalExePaths": {
+    "NixOS (System)": "/run/current-system/sw/bin/pwsh",
+    "NixOS (User)": "/home/hiengyen/.nix-profile/bin/pwsh"
+  },
+  "azureTerraform.survey": {
+    "surveyPromptDate": "2026-11-29T02:54:11.343Z",
+    "surveyPromptIgnoredCount": 0
+  }
+}
