@@ -1,0 +1,12 @@
+{
+  "name": "composio",
+  "displayName": "Composio",
+  "description": "Official Composio agent skill for connecting AI agents to 1,000+ apps (Gmail, Slack, GitHub, Notion, Calendar, Linear) across Composio For You (MCP/CLI) and Composio Platform (SDK/sessions).",
+  "homepage": "https://composio.dev",
+  "repository": "https://github.com/ComposioHQ/composio",
+  "suggestedPrompts": [
+    "Set up Composio to connect my agent to Gmail and Slack",
+    "Integrate Composio Platform sessions into my app",
+    "Debug a failed Composio tool call or connection"
+  ]
+}

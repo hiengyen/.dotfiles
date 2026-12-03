@@ -1,0 +1,12 @@
+{
+  "name": "firecrawl",
+  "displayName": "Firecrawl",
+  "description": "Official Firecrawl agent skills for web scraping, searching, crawling, mapping, interactive browsing, research/developer indexes, and integrating Firecrawl APIs into code.",
+  "homepage": "https://www.firecrawl.dev",
+  "repository": "https://github.com/firecrawl/firecrawl",
+  "suggestedPrompts": [
+    "Scrape a web page to clean markdown using Firecrawl",
+    "Search the web and extract structured data with Firecrawl",
+    "Help me integrate Firecrawl SDK into this project"
+  ]
+}
